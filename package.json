@@ -1,0 +1,51 @@
+{
+  "name": "ts-syntax-error",
+  "version": "1.0.0",
+  "description": "Check TypeScript source code for syntax (and optionally type) errors",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "prepare": "npm run build",
+    "test": "node --experimental-strip-types test/index.test.ts"
+  },
+  "homepage": "https://github.com/OhMyDitzzy/ts-syntax-error/",
+  "repository": {
+    "url": "git@github.com:OhMyDitzzy/ts-syntax-error.git"
+  },
+  "keywords": [
+    "typescript",
+    "syntax",
+    "error",
+    "checker",
+    "parser",
+    "diagnostics",
+    "type-check"
+  ],
+  "license": "MIT",
+  "author": "OhMyDitzzy",
+  "dependencies": {
+    "typescript": "^5.4.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
